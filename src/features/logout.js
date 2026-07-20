@@ -11,6 +11,7 @@ export const logout = async () => {
         withCredentials: true,
       },
     );
+    localStorage.removeItem("sessionId");
 
     console.log(data);
   } catch (err) {

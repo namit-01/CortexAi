@@ -20,6 +20,7 @@ const Home = () => {
         { token },
         { withCredentials: true },
       );
+      localStorage.setItem("sessionId", data.sessionId);
       navigate("/");
       window.location.reload();
     } catch (err) {
