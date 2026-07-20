@@ -8,10 +8,16 @@ import axios from "axios";
 export default function BillingDrawer({ open, onClose }) {
   const { userData } = useSelector((state) => state.user);
   const handleUpgrade = async (plan) => {
+    const sessionId = localStorage.getItem("sessionId");
     const { data } = await axios.post(
       `${import.meta.env.VITE_SERVER_URL}/api/billing/create-order`,
       { plan },
-      { withCredentials: true },
+      {
+        withCredentials: true,
+        headers: {
+          "x-session-id": sessionId,
+        },
+      },
     );
     const options = {
       key: import.meta.env.VITE_RAZORPAY_KEY,
@@ -30,7 +36,12 @@ export default function BillingDrawer({ open, onClose }) {
         const { data } = await axios.post(
           `${import.meta.env.VITE_SERVER_URL}/api/billing/verify-payment`,
           response,
-          { withCredentials: true },
+          {
+            withCredentials: true,
+            headers: {
+              "x-session-id": sessionId,
+            },
+          },
         );
         console.log(data);
       },
