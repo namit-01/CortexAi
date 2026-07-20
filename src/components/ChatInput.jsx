@@ -13,7 +13,12 @@ import {
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import sendMessage from "../features/sendMessage";
-import { addMessage, setArtifacts, setMessages } from "../redux/message.slice";
+import {
+  addMessage,
+  setArtifacts,
+  setIsLoading,
+  setMessages,
+} from "../redux/message.slice";
 import { createConversation } from "../features/createConversation";
 import {
   addConversation,
@@ -30,6 +35,7 @@ const ChatInput = () => {
   const [file, setFile] = useState(null);
   const [selectedAgent, setSelectedAgent] = useState("auto");
   const handleSendMessage = async () => {
+    dispatch(setIsLoading(true));
     let conversation = selectedConversation;
 
     if (!conversation) {
@@ -71,6 +77,7 @@ const ChatInput = () => {
     setValue("");
     setFile(null);
     const data = await sendMessage(formData);
+    dispatch(setIsLoading(false));
     console.log(data);
 
     if (data.artifacts) {

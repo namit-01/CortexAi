@@ -2,12 +2,13 @@ import { useSelector } from "react-redux";
 import MessageBubble from "./MessageBubble";
 import { useRef } from "react";
 import { useEffect } from "react";
+import LoadingAnimation from "./LoadingAnimation";
 
 const MessageList = () => {
   const { conversations, selectedConversation } = useSelector(
     (state) => state.conversation,
   );
-  const { messages } = useSelector((state) => state.message);
+  const { messages, isLoading } = useSelector((state) => state.message);
 
   const bottomRef = useRef(null);
   useEffect(() => {
@@ -57,6 +58,8 @@ const MessageList = () => {
               />
             </div>
           ))}
+          {isLoading && <LoadingAnimation />}
+
           <div ref={bottomRef} />
         </div>
       )}
